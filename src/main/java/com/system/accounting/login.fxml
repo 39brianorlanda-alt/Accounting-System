@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="550.0" prefWidth="380.0" style="-fx-background-color: #E5E5E5;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.system.accounting.LoginController">
+   <children>
+      <!-- Top Branding Header -->
+      <HBox alignment="CENTER" prefHeight="65.0" prefWidth="380.0" style="-fx-background-color: #1B365D;">
+         <children>
+            <Label text="accounting-system" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+
+      <!-- Main Login Container -->
+      <VBox alignment="CENTER" prefHeight="415.0" prefWidth="380.0" spacing="15.0">
+         <padding>
+            <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+         </padding>
+         <children>
+            <!-- User Icon Placeholder -->
+            <StackPane prefHeight="80.0" prefWidth="80.0" style="-fx-background-color: #1B365D; -fx-background-radius: 40;">
+               <children>
+                  <Label text="👤" textFill="WHITE">
+                     <font>
+                        <Font size="36.0" />
+                     </font>
+                  </Label>
+               </children>
+            </StackPane>
+
+            <VBox spacing="5.0" alignment="CENTER_LEFT">
+               <children>
+                  <Label text="Username *" textFill="#1B365D">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="usernameField" promptText="Enter Username" style="-fx-background-radius: 4;" />
+               </children>
+            </VBox>
+
+            <VBox spacing="5.0" alignment="CENTER_LEFT">
+               <children>
+                  <Label text="Password *" textFill="#1B365D">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <PasswordField fx:id="passwordField" promptText="Enter Password" style="-fx-background-radius: 4;" />
+               </children>
+            </VBox>
+
+            <Button fx:id="loginButton" mnemonicParsing="false" onAction="#handleLogin" prefHeight="40.0" prefWidth="300.0" style="-fx-background-color: #1B365D; -fx-cursor: hand; -fx-background-radius: 4;" text="LOG IN" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+
+            <Hyperlink onAction="#handleCreateAccount" text="Don't have an account?" textFill="#1B365D" />
+            
+            <Label fx:id="errorLabel" textFill="RED" />
+         </children>
+      </VBox>
+
+      <!-- Bottom Footer Links -->
+      <HBox alignment="CENTER" prefHeight="70.0" prefWidth="380.0" spacing="80.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1 0 0 0;">
+         <children>
+            <Hyperlink onAction="#handleChangePassword" text="Change Password" textFill="#1B365D" />
+            <Hyperlink onAction="#handleForgotPassword" text="Forgot Password?" textFill="#1B365D" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
